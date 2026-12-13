@@ -1,0 +1,21 @@
+class Solution {
+public:
+    vector<int> topKFrequent(vector<int>& nums, int k) {
+        unordered_map<int, int> arr;
+        for(int n : nums) arr[n]++;
+        vector<int> ans;
+        for(int i=0; i<k; i++) {
+            int temp=0;
+            int count=0;
+            for(auto& n : arr) {
+                if(n.second > count) {
+                    temp=n.first;
+                    count=n.second;
+                }
+            }
+            ans.push_back(temp);
+            arr.erase(temp);
+        }
+        return ans;
+    }
+};
